@@ -16,7 +16,9 @@
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/night-shift.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="desk.css">
   <script src="app.js" defer></script>
+  <script src="desk.js" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -44,7 +46,6 @@
 
   <main>
     <section class="hero" aria-labelledby="name">
-      <div class="scene" aria-hidden="true"></div>
       <div class="wrap intro">
         <p class="hello"><svg viewBox="0 0 20 20" aria-hidden="true" class="pixel">
           <path fill="#e38961" d="M1 7h2V5h2V3h2v2h1V2h2v2h2v2h2v2h1v1h1V6h2v2h1v6h-2v3h-2v2H8v-2H6v-2H4v-2H3v-2H1Z"/>
@@ -57,6 +58,27 @@
           <a class="button primary" href="#projects"><svg aria-hidden="true"><use href="#folder"/></svg>View my work</a>
           <a class="button" href="#about"><svg aria-hidden="true"><use href="#person"/></svg>About me</a>
         </div>
+      </div>
+      <div class="scene">
+        <div class="workspace">
+          <canvas id="atmosphere" width="1860" height="846" aria-hidden="true"></canvas>
+          <button hidden class="spot laptop" aria-label="Open portfolio terminal on the laptop" aria-haspopup="dialog" aria-controls="terminal"><span>Open terminal</span></button>
+          <button hidden class="spot cat" aria-label="Pet the cat">
+            <span>Pet the cat</span>
+            <svg aria-hidden="true" viewBox="0 0 13 12"><path fill="#ffe8fa" d="M2 1h3v1h3V1h3v1h2v5h-2v2H9v2H7v1H6v-1H4V9H2V7H0V2h2Z"/><path fill="#fc75b8" d="M2 2h3v1h3V2h3v1h1v3h-2v2H8v2H7v1H6v-1H5V8H3V6H1V3h1Z"/><path fill="white" d="M2 3h2v1H3v1H2Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="desk-controls" role="group" aria-label="Interactive desk" hidden>
+        <button id="open-terminal" aria-haspopup="dialog" aria-controls="terminal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Terminal
+        </button>
+        <button id="rain" aria-pressed="false" title="Toggle rain">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a4.5 4.5 0 0 1 0-9 6.3 6.3 0 0 1 11.6 2A3.6 3.6 0 1 1 19 14M9 12l-2 5m7-5-3.5 9m7-5-1.4 3.5"/></svg>Rain
+        </button>
+        <button id="motion" aria-label="Pause motion" title="Pause motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3.5"/><path class="play" d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+        </button>
       </div>
     </section>
 
@@ -84,7 +106,7 @@
     <section class="wrap section projects" id="projects" aria-labelledby="project-title">
       <h2 id="project-title"><svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="#8562d7" d="M1 2h7v1h2v1h8v11H1Z"/><path fill="#dcc7ff" d="M2 6h15v7H2Z"/><path fill="#b390ff" d="M0 8h16V7h4v3h-1v4h-1v2H1v-3H0Z"/></svg>Selected projects</h2>
       <div class="project-grid">
-        <article>
+        <article id="blobby">
           <div class="dungeon" aria-hidden="true">
             <div class="hearts"></div>
             <img class="banner" src="assets/blobby/wall_banner_red.png" alt="">
@@ -105,7 +127,7 @@
             </div>
           </div>
         </article>
-        <article>
+        <article id="detective">
           <div class="demo">
             <div class="terminal">
               <div class="bar"><span aria-hidden="true"></span>number_converter.py</div>
@@ -126,7 +148,7 @@
             </div>
           </div>
         </article>
-        <article class="daywell">
+        <article class="daywell" id="daywell">
           <div class="week">
             <div class="study">
               <div class="study-top"><strong><span aria-hidden="true">✳</span> daywell</strong><span>Sample week</span></div>
@@ -188,5 +210,24 @@
     </section>
   </main>
   <footer class="wrap"><span>© Harshita Dhakad</span><a href="#top">Back to top</a></footer>
+  <dialog id="terminal" aria-labelledby="terminal-title">
+    <div class="term-head">
+      <img src="assets/byte.svg" alt="" width="27" height="24">
+      <h2 id="terminal-title">Harshita’s terminal</h2>
+      <button id="close-terminal" aria-label="Close terminal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div id="history" role="log" aria-label="Portfolio answers" aria-live="polite" tabindex="0">
+      <p class="shell-path">harshiita24@portfolio ~</p>
+      <p>Hi! Pick a command below or type <b>help</b> to see what you can explore.</p>
+    </div>
+    <div class="commands" role="group" aria-label="Portfolio commands">
+      <button>about</button><button>experience</button><button>skills</button><button>projects</button><button>contact</button>
+    </div>
+    <form id="prompt">
+      <label for="command"><span aria-hidden="true">$</span><span class="visually-hidden">Portfolio command</span></label>
+      <input id="command" placeholder="Type a command" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+      <button type="submit">Run</button>
+    </form>
+  </dialog>
 </body>
 </html>

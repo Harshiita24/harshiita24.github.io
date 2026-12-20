@@ -4,6 +4,12 @@
 
 I’m a consultant at **WorldQuant** and a Computer Science and Engineering student at Newton School of Technology in Bengaluru, where I focus on AI and machine learning. This portfolio collects my games, web projects, experiments with computer systems and open-source contributions.
 
+## Explore the desk
+
+Select the illustrated laptop or **Terminal** to explore my background and projects. Choose a command or type `help` to see the options. The terminal only reads the portfolio content on this page.
+
+Turn on **Rain** to change the weather, or tap the cat to say hello. The pause button stops the animations. The site remembers the rain and motion settings in your browser and starts paused when your device requests reduced motion.
+
 ## Try my projects
 
 - [Blobby](https://harshiita24.github.io/blobby-bounce/) is a Godot platformer for Hack Club’s Bounce Back theme. Use a keyboard to steer the slime past cursed objects and rising lava.
