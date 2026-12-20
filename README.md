@@ -2,7 +2,7 @@
 
 [View my portfolio](https://harshiita24.github.io/) · [Connect on LinkedIn](https://www.linkedin.com/in/harshita-dhakad-b978a5422/)
 
-I study Computer Science and Engineering at Newton School of Technology in Bengaluru, with a focus on AI and machine learning. This portfolio collects my games, web projects, experiments with computer systems and open-source contributions.
+I’m a consultant at **WorldQuant** and a Computer Science and Engineering student at Newton School of Technology in Bengaluru, where I focus on AI and machine learning. This portfolio collects my games, web projects, experiments with computer systems and open-source contributions.
 
 ## Try my projects
 
