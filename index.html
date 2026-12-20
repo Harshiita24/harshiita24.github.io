@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100e29">
+  <meta name="theme-color" content="#191534">
   <meta name="description" content="Harshita Dhakad, computer science student in Bengaluru and consultant at WorldQuant. Explore my games, web apps and open-source contributions.">
   <title>Harshita Dhakad · Developer portfolio</title>
   <link rel="canonical" href="https://harshiita24.github.io/">
   <meta property="og:title" content="Harshita Dhakad · Developer portfolio">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harshiita24.github.io/">
-  <meta property="og:image" content="https://harshiita24.github.io/assets/night-shift.webp">
+  <meta property="og:image" content="https://harshiita24.github.io/assets/byte-cover.png">
   <meta property="og:description" content="I study computer science in Bengaluru and work as a consultant at WorldQuant. Explore my games, web apps and open-source work.">
   <link rel="icon" href="assets/byte.svg" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/night-shift.webp" as="image">
+  <link rel="preload" href="assets/desk.png" as="image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="desk.css">
   <script src="app.js" defer></script>
+  <script src="scene.js" defer></script>
   <script src="desk.js" defer></script>
 </head>
 <body id="top">
@@ -61,7 +62,10 @@
       </div>
       <div class="scene">
         <div class="workspace">
-          <canvas id="atmosphere" width="1860" height="846" aria-hidden="true"></canvas>
+          <canvas id="atmosphere" width="320" height="220" aria-hidden="true"></canvas>
+          <button hidden class="spot companion" aria-label="Say hi to Byte">
+            <span>Say hi!</span><span class="greeting" aria-hidden="true">Hi there!</span>
+          </button>
           <button hidden class="spot laptop" aria-label="Open portfolio terminal on the laptop" aria-haspopup="dialog" aria-controls="terminal"><span>Open terminal</span></button>
           <button hidden class="spot cat" aria-label="Pet the cat">
             <span>Pet the cat</span>
@@ -83,11 +87,7 @@
     </section>
 
     <section class="wrap section about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title"><svg class="pixel" viewBox="0 0 20 18" aria-hidden="true">
-        <path fill="#a786ed" d="M1 1h7v1h4V1h7v1h1v14h-8v1H8v-1H0V2h1Z"/>
-        <path fill="#e5d7ff" d="M1 1h7v1h1v12H8v-1H1Zm18 0h-7v1h-1v12h1v-1h7Z"/>
-        <path fill="#8c64e4" d="M3 4h4v1H3zm0 3h4v1H3zm0 3h3v1H3zm10-6h4v1h-4zm0 3h4v1h-4zm0 3h3v1h-3z"/>
-      </svg>About me</h2>
+      <h2 id="about-title"><img class="buddy" alt="" width="56" height="56" src="assets/byte-study.svg">About me</h2>
       <div class="bio-grid">
         <div>
           <p class="bio">I’m studying Computer Science and Engineering at <strong>Newton School of Technology</strong> in Bengaluru, with a focus on AI and machine learning.</p>
@@ -104,7 +104,7 @@
     </section>
 
     <section class="wrap section projects" id="projects" aria-labelledby="project-title">
-      <h2 id="project-title"><svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="#8562d7" d="M1 2h7v1h2v1h8v11H1Z"/><path fill="#dcc7ff" d="M2 6h15v7H2Z"/><path fill="#b390ff" d="M0 8h16V7h4v3h-1v4h-1v2H1v-3H0Z"/></svg>Selected projects</h2>
+      <h2 id="project-title"><img class="buddy" alt="" width="56" height="56" src="assets/byte-game.svg">Selected projects</h2>
       <div class="project-grid">
         <article id="blobby">
           <div class="dungeon" aria-hidden="true">
@@ -130,7 +130,7 @@
         <article id="detective">
           <div class="demo">
             <div class="terminal">
-              <div class="bar"><span aria-hidden="true"></span>number_converter.py</div>
+              <div class="bar"><img src="assets/byte.svg" width="23" height="20" alt="">number_converter.py</div>
               <div class="terminal-body">
                 <div class="number"><label for="decimal">Decimal</label><input type="text" inputmode="numeric" maxlength="6" id="decimal" value="42" aria-describedby="hint" autocomplete="off" spellcheck="false"></div>
                 <output for="decimal" id="result"><span>Binary</span><b>0b101010</b><span>Hex</span><b>0x2a</b></output>
@@ -175,7 +175,7 @@
     </section>
 
     <section class="wrap section oss" id="open-source" aria-labelledby="oss-title">
-      <h2 id="oss-title"><svg class="pixel" viewBox="0 0 20 18" aria-hidden="true"><path fill="#bc9aff" fill-rule="evenodd" d="M2 0h6v6H6v6h2v6H2v-6h2V6H2Zm2 2v2h2V2Zm0 12v2h2v-2ZM12 0h6v6h-2v3h-2v2H8V9h4V7h2V6h-2Zm2 2v2h2V2Z"/></svg>Open source</h2>
+      <h2 id="oss-title"><img class="buddy" alt="" width="56" height="56" src="assets/byte-code.svg">Open source</h2>
       <div class="contributions">
         <a class="pr" href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/483">
           <span class="meta">Open Source Starter Lab · #483</span>
@@ -201,7 +201,7 @@
             <a class="button" href="https://github.com/Harshiita24"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           </div>
         </div>
-        <div class="clock" aria-hidden="true">
+        <div class="clock">
           <img src="assets/byte.svg" alt="" width="92" height="80">
           <span>Bengaluru, India</span>
           <time id="time">IST</time>
@@ -209,7 +209,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© Harshita Dhakad</span><a href="#top">Back to top</a></footer>
+  <footer class="wrap"><span>© Harshita Dhakad</span><a href="#top"><img src="assets/byte.svg" alt="" width="20" height="18">Back to top</a></footer>
   <dialog id="terminal" aria-labelledby="terminal-title">
     <div class="term-head">
       <img src="assets/byte.svg" alt="" width="27" height="24">

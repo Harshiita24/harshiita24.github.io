@@ -10,7 +10,6 @@
   const motionButton = get('#motion');
   const rainButton = get('#rain');
   const room = get('#atmosphere');
-  const ctx = room.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -108,150 +107,40 @@
   let inView = true;
   let elapsed = 0, last = 0, frame = 0;
   let affection;
-  const tau = Math.PI * 2;
-  const rand = (min, max) => min + Math.random() * (max - min);
-  const stars = Array.from({length: 54}, () =>
-    [rand(460,1345), rand(18,275), rand(0,tau), rand(.7,2), rand(1.6,4.1)]);
-  const drops = Array.from({length: 325}, () =>
-    [rand(560,1850), rand(0,720), rand(285,580),rand(13,34),rand(.15,.49)]);
-  // Exact points on the illustrated skyline and string lights.
-  const windows = [[720,486],[796,443],[844,451],[897,443],[954,410],[982,447],[1031,424],
-    [1168,417],[1209,441],[1243,421],[1296,376],[1323,433],[1660,397],[1690,347],[391,738],[577,769]];
-  const bulbs = [[1598,12],[1630,33],[1670,59],[1718,68],[1764,59],[1802,38],[1830,23],[1854,99]];
-  function glow(x,y,size,color,power) {
-    const gradient = ctx.createRadialGradient(x,y,0,x,y,size);
-    gradient.addColorStop(0,color);
-    gradient.addColorStop(1,'transparent');
-    ctx.globalAlpha = power;
-    ctx.fillStyle = gradient;
-    ctx.fillRect(x-size,y-size,2*size,2*size);
-    ctx.globalAlpha = 1;
-  }
+  const sprite = get('.companion');
+  const draw = createPixelDesk(room, (width, height) => {
+    const tile = document.createElement('canvas');
+    tile.width = width;
+    tile.height = height;
+    return tile;
+  });
+  const look = {x:0, y:0, hop:0, still:paused};
+  let greetingTimer, greetedAt = 0;
 
-  // Clip the weather to the view beyond the desk, leaving the desk and sitter dry.
-  const outside = new Path2D('M550 0H1350L1398 120L1485 178L1575 147L1716 30L1744 225V461L1665 533L1631 461L1571 447L1614 368L1594 314L1616 254L1578 210L1518 204L1466 240L1390 266L1334 327L1343 421L1366 461L1303 549L1288 455L1040 459L1052 575L973 591L881 536L813 531L754 607L718 673L550 703Z');
-  function weather(t) {
-    ctx.save();
-    ctx.clip(outside);
-    if (wet) {
-      const tint = ctx.createLinearGradient(540,0,1520,0);
-      tint.addColorStop(0,'#16335400');
-      tint.addColorStop(.4,'#0a305b6e');
-      tint.addColorStop(1,'#25497455');
-      ctx.fillStyle = tint;
-      ctx.fillRect(500,0,1360,730);
-      ctx.strokeStyle = '#bcddff';
-      for (const [x,y0,v,length,a] of drops) {
-        const y = (y0+t*v) % 775;
-        const x1 = x - y*.19;
-        ctx.globalAlpha = a * Math.min(1,Math.max(0,(x1-595)/450));
-        ctx.lineWidth = v > 480 ? 2.3 : 1.45;
-        ctx.beginPath();
-        ctx.moveTo(x1,y);
-        ctx.lineTo(x1+length*.19,y-length);
-        ctx.stroke();
-      }
-    } else {
-      ctx.fillStyle = '#ffeedb';
-      for (const [x,y,phase,speed,size] of stars) {
-        ctx.globalAlpha = (.54+.45*Math.sin(t*speed+phase))*Math.min(1,(x-450)/350);
-        ctx.fillRect(x,y,size,size);
-      }
-      const shoot = (t+5.8)%8.6;
-      if (shoot<1.05) {
-        ctx.fillStyle='#ffe9e2';
-        for (let i=0;i<50;i++) {
-          const p=shoot-i*.005;
-          if (p<0) continue;
-          ctx.globalAlpha = (1-i/50)*Math.max(0,Math.min(1, (1.05-shoot)*4,shoot*6));
-          ctx.fillRect(1098-Math.round(p*144)*3,62+Math.round(p*56)*3, i<4?5:3, i<4?5:2);
-        }
-      }
-    }
-    ctx.restore();
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    windows.forEach(([x,y],i) => {
-      ctx.fillStyle = '#ffcb91';
-      ctx.globalAlpha = .16 + .7 * Math.max(0, Math.sin(t*.94 + 23*i));
-      ctx.fillRect(x,y,i>13?8:4,i>13?12:6);
-    });
-    bulbs.forEach(([x,y],i) => glow(x,y,30,'#ffb75e',.33+.2*Math.sin(t*1.6+i*.55)));
-    glow(1167,551,185,'#9069ff',.12+.035*Math.sin(t*4.7));
-    ctx.restore();
+  function paint() {
+    look.still = paused;
+    look.hop = Math.min(1,(elapsed-greetedAt)/.66);
+    draw(elapsed, wet, cat.classList.contains('petted'), sprite.classList.contains('happy'), look);
   }
-
-  // Pixel syntax highlighting in the plane of the laptop screen.
-  const palette = ['#c583fa','#7bdab2','#62b8f9','#ff9877','#ffc069','#ec85dd'];
-  const snippets = [
-    [0,38,30,26],[9,28,17,33,38],[18,34,52],[18,17,24,42],[9,52,35,15],[0,31],
-    [0,29,21,42],[10,18,40,26,18],[20,26,25,15],[20,44,21],[10,21,36],[0,33],
-    [0,25,51,24],[10,49,19,30],[10,25,26],[18,41,20,19],[10,30,26],[0,38]
-  ];
-  function code(t) {
-    ctx.save();
-    ctx.transform(1,-.024,.189,1,1093,479);
-    ctx.beginPath();
-    ctx.moveTo(0,0);ctx.lineTo(173,0);ctx.lineTo(173,96);
-    ctx.lineTo(111,96);ctx.lineTo(111,144);ctx.lineTo(0,144);ctx.closePath();ctx.clip();
-    ctx.fillStyle = '#242444';
-    ctx.fillRect(0,0,177,145);
-    const rowTime = t*1.32;
-    const start = Math.floor(rowTime);
-    for(let line=0;line<12;line++){
-      const index=(start+line)%snippets.length;
-      const [indent,...segments]=snippets[index];
-      const y=4+line*11.45;
-      let x=5+indent;
-      let available = line===11 ? Math.floor((rowTime-start)*25)*5 : 160;
-      for(let i=0;i<segments.length&&available>0;i++){
-        const length=Math.min(segments[i],available, (line>7?104:164)-x);
-        if(length<=0) break;
-        ctx.fillStyle=palette[(index*5+i)%palette.length];
-        ctx.fillRect(x,Math.round(y),length,5);
-        available-=length+5;
-        x+=length+5;
-      }
-      if(line===11 && t%1<.81){
-        ctx.fillStyle='#fff9c9';ctx.fillRect(Math.min(x,105),y-2,4,9);
-      }
-    }
-    ctx.restore();
-  }
-  function desk(t) {
-    code(t);
-    // Rising wisps from the cup.
-    ctx.fillStyle='#ffdae8';
-    for(let j=0;j<3;j++){
-      for(let i=0;i<16;i++){
-        const u=(t*.35+j/3-i*.011+1)%1;
-        const x=1011+j*5+Math.sin(u*9+j*.85)*10-u*16;
-        ctx.globalAlpha=.46*Math.sin(u*Math.PI)*(1-i/16);
-        ctx.fillRect(Math.round(x/3)*3,Math.round((597-123*u)/3)*3,5,4);
-      }
-    }
-    ctx.globalAlpha=1;
-    if(t%5.6>5.28 || cat.classList.contains('petted')) {
-      ctx.fillStyle='#130e21';ctx.fillRect(1698,497,38,14);
-      ctx.fillStyle='#ffd36f';ctx.fillRect(1701,504,9,2);ctx.fillRect(1725,504,8,2);
-    }
-    // Little notes drifting from the headphones.
-    for(let i=0;i<2;i++){
-      const f=((t+i*.72)%4.9)/2.6;
-      if(f>=1) continue;
-      ctx.globalAlpha=.85*Math.sin(Math.PI*f);
-      const x=1402-65*f+i*26, y=354-f*95;
-      ctx.fillStyle=i?'#fdcbff':'#fff1b7';
-      ctx.fillRect(x,y,4,16);ctx.fillRect(x-7,y+13,10,6);
-      ctx.fillRect(x+3,y+1,6,4);ctx.fillRect(x+7,y+4,4,4);
-    }
-    ctx.globalAlpha=1;
-  }
-  function paint(){
-    ctx.clearRect(0,0,room.width,room.height);
-    weather(elapsed);
-    desk(elapsed);
-  }
+  sprite.addEventListener('click', () => {
+    clearTimeout(greetingTimer);
+    greetedAt = elapsed;
+    sprite.classList.add('happy');
+    sprite.setAttribute('aria-label','Byte says hello!');
+    paint();
+    greetingTimer = setTimeout(() => {
+      sprite.classList.remove('happy');
+      sprite.setAttribute('aria-label','Say hi to Byte');
+      paint();
+    },1450);
+  });
+  get('.hero').addEventListener('pointermove', e => {
+    if (paused || e.pointerType !== 'mouse' || !inView) return;
+    const box = room.getBoundingClientRect();
+    look.x = Math.round(Math.max(-2,Math.min(2,((e.clientX-box.x)/box.width-.52)*7)));
+    look.y = Math.round(Math.max(-2,Math.min(2,((e.clientY-box.y)/box.height-.42)*6)));
+  });
+  get('.hero').addEventListener('pointerleave', () => {look.x=look.y=0;});
   function render(now) {
     if (now-last>=1000/25) {
       elapsed += Math.min(80,now-last)/1000;
@@ -294,6 +183,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {inView=entry.isIntersecting;sync()}).observe(room);
   }
-  laptop.hidden=cat.hidden=get('.desk-controls').hidden=false;
+  laptop.hidden = cat.hidden = sprite.hidden = get('.desk-controls').hidden = false;
+  room.classList.add('ready');
   sync();
 })();

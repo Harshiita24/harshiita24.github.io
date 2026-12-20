@@ -1,17 +1,24 @@
 /* The artwork, pixels and touch targets share a single coordinate system. */
-.scene {overflow:hidden;overflow:clip;background:none;z-index:0;--anchor:84%}
-.scene:before,.scene:after {z-index:1}
-.workspace {position:absolute;inset:0;background:url("assets/night-shift.webp") center/100% 100% no-repeat}
-.workspace canvas {width:100%;height:100%;display:block}
+.scene {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.workspace {position:absolute;right:0;bottom:0;width:min(59vw,56rem);aspect-ratio:320/220;mask-image:linear-gradient(90deg,transparent,#000 14%);image-rendering:pixelated}
+.workspace canvas {display:block;width:100%;height:100%;background:url("assets/desk.png") center/100% 100% no-repeat}
+.workspace canvas.ready {background:none}
+.workspace canvas {mask-image:linear-gradient(transparent,#000 6%)}
+@media(min-width:1550px) {
+  .workspace {right:calc(50% - 48.5rem);mask-image:linear-gradient(90deg,transparent,#000 14% 90%,transparent)}
+}
 .intro {position:relative;z-index:1;pointer-events:none}
 .intro>* {width:fit-content;max-width:100%;pointer-events:auto}
 .intro .summary {max-width:min(24em,39vw)}
 .spot {position:absolute;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer;border-radius:12px}
-.laptop {left:56.9%;top:55.3%;width:12.9%;height:20.5%;transform:skew(10deg,-1.2deg)}
-.cat {left:90.45%;top:54.8%;width:9.4%;height:14.4%;min-height:40px}
+.laptop {left:17.5%;top:45.5%;width:26.5%;height:25%}
+.cat {left:68%;top:44.5%;width:16%;height:18%;min-height:42px}
+.companion {left:35%;top:19%;width:35%;height:26%}
 .spot span {position:absolute;bottom:calc(100% + .55rem);left:50%;transform:translate(-50%,4px);white-space:nowrap;color:#f8f5ff;background:#130e2df5;border:1px solid #7f709c;border-radius:.5rem;font:500 .89rem/1.4 "Space Grotesk",sans-serif;padding:.33rem .72rem;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s}
-.laptop span {transform:translate(-50%,4px) skew(-10deg,1.2deg)}
-.cat span {left:auto;right:20%;transform:translateY(4px)}
+.companion .greeting {display:none}
+.companion.happy span:first-child {display:none}
+.companion.happy .greeting {display:block;opacity:1;font:550 1.2rem/1.3 Pixelify,monospace;color:var(--white);transform:translate(-50%,0);box-shadow:0 4px #8466cf}
+.cat span {left:36%;right:auto}
 .spot:focus-visible span {opacity:1}
 .cat svg {position:absolute;width:clamp(1.35rem,2.2vw,2.4rem);height:auto;stroke:none;left:16%;top:-20%;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 5px #752275);shape-rendering:crispEdges}
 .cat.petted span {opacity:0}
@@ -32,7 +39,7 @@
   .hello:hover .pixel {animation:wave 1.5s ease-in-out}
   .days button:hover span {transform:scaleY(1.08)}
 }
-.desk-controls {display:flex;position:absolute;z-index:1;bottom:1.65rem;right:max(var(--pad),calc(50% - 39.5rem));padding:3px;border:1px solid #dcc8ff42;background:#100d27df;box-shadow:0 5px 20px #07042240;backdrop-filter:blur(8px);border-radius:.82rem;gap:2px}
+.desk-controls {display:flex;position:absolute;z-index:1;bottom:clamp(1.25rem,2.1vw,2.35rem);right:max(20vw,calc(50% - 30rem));transform:translateX(50%);padding:3px;border:1px solid #dcc8ff42;background:#100d27df;box-shadow:0 5px 20px #07042240;backdrop-filter:blur(8px);border-radius:.82rem;gap:2px}
 .desk-controls button,#terminal button {border:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:.42rem;background:transparent;color:#efeafa;font:550 .92rem/1.25 "Space Grotesk",sans-serif}
 .desk-controls button {border-radius:.57rem;min-height:2.55rem;padding-inline:.9rem}
 .desk-controls button svg {color:#cbb2ff;width:1.24rem;height:1.24rem}
@@ -52,29 +59,30 @@
 @keyframes blink {60%{opacity:.12}}
 @keyframes float {50%{transform:translateY(-7px)}}
 @keyframes chart {0%{transform:scaleY(.75)}70%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
-@media(min-width:741px) and (max-width:1150px) {
-  .workspace {max-width:133%}
-  .cat {width:6.4%;left:90.5%}
-  .cat span {right:33%}
-}
 @media(max-width:1150px) {
-  .workspace {inset:0 auto auto var(--anchor);height:100%;width:auto;aspect-ratio:1860/846;transform:translateX(calc(-1 * var(--anchor)))}
   .intro .summary {max-width:min(24rem,39vw)}
-  .desk-controls {bottom:1.15rem}
+  .desk-controls {bottom:1.15rem;right:26vw}
+  .workspace {width:61vw;bottom:1.2rem}
 }
 @media(max-width:940px) {
-  .scene:before {background:linear-gradient(90deg,#100e2af7,#100e2ac9 36%,transparent 63%),linear-gradient(#0d0b23ea,transparent 23%)}
-  .intro .summary {font-size:1.0625rem;max-width:38vw}
+  .intro .summary {font-size:1.0625rem;max-width:40vw}
+  .workspace {bottom:4.5rem}
+  .desk-controls {bottom:3.3rem}
 }
 @media(max-width:740px) {
-  .scene {--anchor:100%}
+  .scene {position:relative;order:1;width:100%;margin:1rem auto 0;overflow:visible}
+  .workspace {position:relative;inset:auto;width:100%;max-width:36rem;margin-inline:auto;mask-image:none}
   .intro .summary {max-width:25rem;font-size:1.08rem}
-  .desk-controls {right:var(--pad);bottom:.4rem}
+  .desk-controls {right:50%;bottom:.55rem}
   .desk-controls button {min-height:2.5rem;font-size:.875rem;padding-inline:.67rem}
   .desk-controls button svg {width:1.125rem;height:1.125rem}
+  .spot span {font-size:.81rem}
+}
+@media(min-width:577px) and (max-width:740px) {
+  .workspace {mask-image:linear-gradient(90deg,transparent,#000 8% 95%,transparent)}
 }
 @media(max-width:385px) {
-  .desk-controls {bottom:-.25rem}
+  .desk-controls {bottom:.3rem}
   #terminal-title {font-size:1rem}
   .term-head {gap:.48rem;padding-inline:.8rem .45rem}
 }
@@ -114,3 +122,8 @@ body:has(#terminal[open]) {overflow:hidden}
 }
 html[data-still] {scroll-behavior:auto}
 [data-still] *,[data-still] *:before,[data-still] *:after {animation:none!important;transition:none!important}
+
+.desk-controls {right:max(28.6vw,calc(50% - 20rem));border:1px solid #8568bb78;background:#1f193cee;box-shadow:0 4px #100b2777;border-radius:.7rem}
+.desk-controls button {font:500 1.03rem/1.2 var(--pixel)}
+@media(max-width:740px) {.desk-controls{right:50%;bottom:.75rem}}
+@media(max-width:385px) {.desk-controls{bottom:.48rem}}

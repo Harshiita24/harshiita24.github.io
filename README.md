@@ -6,7 +6,7 @@ I’m a consultant at **WorldQuant** and a Computer Science and Engineering stud
 
 ## Explore the desk
 
-Select the illustrated laptop or **Terminal** to explore my background and projects. Choose a command or type `help` to see the options. The terminal only reads the portfolio content on this page.
+Tap Byte, the purple pixel mascot, to say hello. Select the illustrated laptop or **Terminal** to explore my background and projects. Choose a command or type `help` to see the options. The terminal only reads the portfolio content on this page.
 
 Turn on **Rain** to change the weather, or tap the cat to say hello. The pause button stops the animations. The site remembers the rain and motion settings in your browser and starts paused when your device requests reduced motion.
 
@@ -27,4 +27,4 @@ Open `index.html` in a browser or run `python3 -m http.server 8000` from the rep
 
 ## Credits
 
-The nighttime illustration was created for this site with OpenAI ImageGen. Blobby’s sprites come from [0x72’s DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) under CC0. [Space Grotesk](assets/SpaceGrotesk-OFL.txt) and [Pixelify Sans](assets/PixelifySans-OFL.txt) are bundled under the SIL Open Font License.
+The coding scene and the study, game and laptop icons are based on the portfolio’s purple pixel mascot. Blobby’s sprites come from [0x72’s DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) under CC0. [Space Grotesk](assets/SpaceGrotesk-OFL.txt) and [Pixelify Sans](assets/PixelifySans-OFL.txt) are bundled under the SIL Open Font License.
