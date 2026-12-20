@@ -1,0 +1,25 @@
+# Harshita Dhakad
+
+[View my portfolio](https://harshiita24.github.io/) · [Connect on LinkedIn](https://www.linkedin.com/in/harshita-dhakad-b978a5422/)
+
+I study Computer Science and Engineering at Newton School of Technology in Bengaluru, with a focus on AI and machine learning. This portfolio collects my games, web projects, experiments with computer systems and open-source contributions.
+
+## Try my projects
+
+- [Blobby](https://harshiita24.github.io/blobby-bounce/) is a Godot platformer for Hack Club’s Bounce Back theme. Use a keyboard to steer the slime past cursed objects and rising lava.
+- [The Digital Detective](https://github.com/Harshiita24/digital-detective-8020) covers nine computing exercises. The portfolio includes an interactive browser version of my Python number converter.
+- Daywell is my college planner with a focus timer and a study companion extension. The portfolio includes a sample week of study data.
+
+## Merged contributions
+
+- [A TypeScript command to count issue labels](https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/483)
+- [Accessible month controls for DevForge’s calendar](https://github.com/NST-DEVFORGE/DevForge/pull/147)
+- [Corrected CLI help and a regression test](https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/475)
+
+## Local development
+
+Open `index.html` in a browser or run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000). The site uses plain HTML, CSS and JavaScript. GitHub Pages serves the root of the `main` branch.
+
+## Credits
+
+The nighttime illustration was created for this site with OpenAI ImageGen. Blobby’s sprites come from [0x72’s DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) under CC0. [Space Grotesk](assets/SpaceGrotesk-OFL.txt) and [Pixelify Sans](assets/PixelifySans-OFL.txt) are bundled under the SIL Open Font License.
