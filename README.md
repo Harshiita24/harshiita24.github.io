@@ -13,7 +13,6 @@ I’m a consultant at **WorldQuant** and a Computer Science and Engineering stud
 ## Merged contributions
 
 - [A TypeScript command to count issue labels](https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/483)
-- [Accessible month controls for DevForge’s calendar](https://github.com/NST-DEVFORGE/DevForge/pull/147)
 - [Corrected CLI help and a regression test](https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/475)
 
 ## Local development
