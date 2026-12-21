@@ -52,6 +52,41 @@
 .hello svg {transform-origin:70% 85%;animation:wave 1.6s .3s ease-in-out}
 .cursor {animation:blink 1.2s steps(1) infinite}
 .clock img {animation:float 4s ease-in-out infinite}
+/* The landing space stays in the clock while its sprite follows the reader. */
+.traveler {
+  display:block;position:relative;padding:0;border:0;border-radius:6px;width:100%;background:none;
+  pointer-events:none;user-select:none;transition:none;color:inherit;
+}
+.traveler:enabled {cursor:pointer;pointer-events:auto}
+.traveler:enabled:hover img {filter:drop-shadow(0 0 13px #b58effaa)}
+.traveler .gift {
+  position:absolute;top:-35%;left:-10%;width:120%;height:auto;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 0 7px #fcabdb7a);stroke:none;
+}
+.traveler.celebrating .gift {opacity:1;animation:gift 1.6s steps(14) both}
+@keyframes gift {
+  from {opacity:0;transform:translateY(56%) scale(.25)}
+  25% {opacity:1;transform:translateY(-6%) scale(1.1)}
+  65% {opacity:1;transform:translateY(-12%) scale(1)}
+  to {opacity:0;transform:translateY(-48%) scale(.85)}
+}
+.traveler.flying {
+  position:fixed;left:0;top:0;width:64px;height:56px;z-index:2;
+  transform-origin:0 0;will-change:transform;
+}
+.flying img {filter:drop-shadow(0 3px 0 #100b2b) drop-shadow(0 0 12px #ab83ff99)}
+.flying::before,.flying::after {
+  content:"";position:absolute;width:4px;height:4px;top:50%;left:50%;opacity:0;
+  color:#ffd1eb;background:currentColor;box-shadow:-4px 0,4px 0,0 -4px,0 4px,10px -14px #b294ff;
+}
+.flying.rising {--tail:1}
+.flying.falling {--tail:-1}
+.flying:is(.rising,.falling)::before {animation:stardust .68s steps(8) infinite}
+.flying:is(.rising,.falling)::after {animation:stardust .68s -.34s steps(8) infinite;left:24%;color:#ffe7b0}
+@keyframes stardust {
+  from {opacity:.95;transform:translate(6px,calc(var(--tail) * 38px))}
+  to {opacity:0;transform:translate(12px,calc(var(--tail) * 86px)) scale(.35)}
+}
 .days span {transform-origin:bottom;transition:transform .24s ease,background-color .24s ease}
 .days button[aria-pressed=true] span {animation:chart .32s ease-out}
 @keyframes nod {50% {transform:translateY(-3px) rotate(-9deg)}}

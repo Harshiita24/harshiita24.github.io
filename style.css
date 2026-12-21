@@ -117,7 +117,8 @@ input[aria-invalid="true"] {border-color:#ffb4a9}
 .bio {max-width:38rem}
 .bio+.bio {margin-top:.8rem}
  .clock {width:30%;align-self:center;text-align:center;display:grid;justify-items:center;gap:.3rem;font-family:var(--mono);font-size:.9rem;white-space:nowrap}
-.clock img {filter:drop-shadow(0 0 24px #a57bf959);margin-bottom:.85rem}
+.landing {display:block;width:92px;aspect-ratio:16/14;margin-bottom:.85rem}
+.clock img {display:block;width:100%;height:auto;filter:drop-shadow(0 0 24px #a57bf959)}
 .clock time {color:var(--purple)}
 footer {padding-block:1.4rem;color:var(--copy);font-size:.94rem}
 @media(max-width:1150px) {
@@ -361,7 +362,7 @@ footer a:hover img {animation:nod .5s}
   .pr .meta {font-size:.8rem}
   .contact .together {display:grid;grid-template-columns:1fr auto}
   .clock {display:grid;width:auto;font-size:.8rem}
-  .clock img {width:4.5rem;height:4rem}
+  .landing {width:4.5rem}
   .contact .bio {font-size:1rem}
   .contact .actions {gap:.55rem}
 }
@@ -369,7 +370,8 @@ footer a:hover img {animation:nod .5s}
   .together {position:relative}
   .contact .together {grid-template-columns:1fr}
   .clock {display:flex;justify-content:flex-start;gap:.8rem;align-items:center}
-  .clock img {position:absolute;right:0;top:-.4rem;width:3.4rem;height:auto}
+  .landing {position:absolute;right:0;top:-.4rem;width:3.4rem}
+  .bio-grid,.contributions {padding-right:max(0px,36px - var(--pad))}
   .contact h2 {margin-bottom:1.6rem}
   .contact .actions a {flex:0 1 auto}
   .links a {font-size:1.08rem}

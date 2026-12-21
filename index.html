@@ -15,11 +15,11 @@
   <link rel="icon" href="assets/byte.svg" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/desk.png" as="image">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="style.css?v=byte-flight">
+  <link rel="stylesheet" href="desk.css?v=byte-flight">
   <script src="app.js" defer></script>
-  <script src="scene.js" defer></script>
-  <script src="desk.js" defer></script>
+  <script src="scene.js?v=byte-flight" defer></script>
+  <script src="desk.js?v=byte-flight" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -202,7 +202,17 @@
           </div>
         </div>
         <div class="clock">
-          <img src="assets/byte.svg" alt="" width="92" height="80">
+          <span class="landing">
+            <button class="traveler" type="button" aria-label="Give Byte a heart" disabled>
+              <img src="assets/byte.svg" alt="" width="92" height="80">
+              <svg class="gift" viewBox="0 0 40 14" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="#ff98c9" d="M15 1h4v2h2V1h4v2h1v4h-2v2h-2v2h-1v1h-2v-1h-1V9h-2V7h-2V3h1Z"/>
+                <path fill="#fff3fc" d="M16 3h2v1h-1v1h-1Z"/>
+                <path fill="#ffe6b2" d="M4 5h1v3h2v1H5v3H4V9H2V8h2ZM35 1h1v2h2v1h-2v2h-1V4h-2V3h2Z"/>
+                <path fill="#c39aff" d="M9 2h2v2H9Zm22 8h2v2h-2Z"/>
+              </svg>
+            </button>
+          </span>
           <span>Bengaluru, India</span>
           <time id="time">IST</time>
         </div>

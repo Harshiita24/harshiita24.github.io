@@ -8,7 +8,9 @@ I’m a consultant at **WorldQuant** and a Computer Science and Engineering stud
 
 Tap Byte, the purple pixel mascot, to say hello. Select the illustrated laptop or **Terminal** to explore my background and projects. Choose a command or type `help` to see the options. The terminal only reads the portfolio content on this page.
 
-Turn on **Rain** to change the weather, or tap the cat to say hello. The pause button stops the animations. The site remembers the rain and motion settings in your browser and starts paused when your device requests reduced motion.
+Scroll down and Byte leaves the keyboard to follow you through the projects. Tap Byte beside the Bengaluru clock for a pixel heart. Scroll back up to bring Byte home.
+
+Turn on **Rain** to change the weather, or tap the cat to say hello. The pause button stops the animations, including Byte’s flight. The site remembers the rain and motion settings in your browser and starts paused when your device requests reduced motion.
 
 ## Try my projects
 
@@ -23,7 +25,7 @@ Turn on **Rain** to change the weather, or tap the cat to say hello. The pause b
 
 ## Local development
 
-Open `index.html` in a browser or run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000). The site uses plain HTML, CSS and JavaScript. GitHub Pages serves the root of the `main` branch.
+Open `index.html` in a browser or run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000). The site uses plain HTML, CSS and JavaScript. The [portfolio source](https://github.com/Harshiita24/portfolio) is also published in the [GitHub Pages repository](https://github.com/Harshiita24/harshiita24.github.io).
 
 ## Credits
 

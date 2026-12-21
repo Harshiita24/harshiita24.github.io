@@ -139,8 +139,27 @@ function createPixelDesk(canvas, newCanvas) {
     rect(12,176,16,16,'#19122f50');rect(293,176,16,16,'#19122f50');
   });
 
+  // Scale the assembled sprite so its pixel rows stay joined during takeoff.
+  const passenger=newCanvas(W,H);
+  const layer=passenger.getContext('2d');
+  function mascot(t,awake,look) {
+    const flight=look.flight;
+    if(!flight) return drawByte(t,awake,look,1);
+    if(!flight.opacity) return;
+    ctx=layer;
+    ctx.clearRect(0,0,W,H);
+    drawByte(t,awake,look,flight.typing);
+    ctx=context;
+    ctx.save();
+    ctx.imageSmoothingEnabled=false;
+    ctx.globalAlpha=flight.opacity;
+    ctx.drawImage(passenger,round(flight.x-166*flight.scale),round(flight.y-92*flight.scale),
+      round(W*flight.scale),round(H*flight.scale));
+    ctx.restore();
+  }
+
   // The same 16 x 14 silhouette, blush and feet as the small site mark.
-  function mascot(t, awake, look) {
+  function drawByte(t,awake,look,typing) {
     const bob=round(Math.sin(t*2.2)*1.4);
     const jumping=awake && !look.still;
     const y=43+bob-(jumping?round(10*Math.sin(look.hop*Math.PI)):0);
@@ -188,6 +207,8 @@ function createPixelDesk(canvas, newCanvas) {
     }
     ctx.restore();
     // Small alternating key presses.
+    if(!typing) return;
+    ctx.globalAlpha=typing;
     for(let i=0;i<2;i++){
       const dx=146+i*39,dy=134+round(1.6*Math.sin(t*10+i*Math.PI));
       box(dx,dy,19,12,ink,3);box(dx+2,dy+2,15,8,shell);rect(dx+4,dy+2,8,2,shine);
@@ -195,7 +216,7 @@ function createPixelDesk(canvas, newCanvas) {
     for(let i=0;i<2;i++){
       const f=((t+i*.85)%5)/2.8;
       if(f>=1)continue;
-      ctx.globalAlpha=.9*Math.sin(f*Math.PI);
+      ctx.globalAlpha=.9*Math.sin(f*Math.PI)*typing;
       stamp(['..xxx','..x.x','..x..','..x..','xxx..','xxx..'],{x:i?'#ffd4ec':'#ffe5b6'},231+f*11+i*11,79-f*31,2);
     }
     ctx.globalAlpha=1;

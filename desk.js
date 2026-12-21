@@ -117,6 +117,102 @@
   const look = {x:0, y:0, hop:0, still:paused};
   let greetingTimer, greetedAt = 0;
 
+  const landing = get('.landing');
+  const traveler = get('.traveler');
+  const projects = get('#projects');
+  const mix = (a,b,t) => a + (b-a)*t;
+  const fraction = (value,from,to) => Math.max(0,Math.min(1,(value-from)/(to-from)));
+  function smooth(t) {return t*t*(3-2*t)}
+  let scrollFrame = 0, dustTimer, previousScroll = scrollY;
+  let heartTimer;
+  function celebrate() {
+    clearTimeout(heartTimer);
+    traveler.classList.remove('celebrating');
+    void traveler.offsetWidth;
+    traveler.classList.add('celebrating');
+    heartTimer = setTimeout(() => traveler.classList.remove('celebrating'),1650);
+  }
+  traveler.addEventListener('click',celebrate);
+
+  // Use one reversible path, including when a navigation link jumps to a section.
+  function positionByte() {
+    const desk = room.getBoundingClientRect();
+    const target = landing.getBoundingClientRect();
+    const width = document.documentElement.clientWidth, height = innerHeight;
+    const y = Math.max(0,scrollY);
+    const delta = y-previousScroll;
+    previousScroll = y;
+    const unit = desk.width/room.width;
+    const homeX = desk.left+166*unit, homeY = desk.top+92*unit;
+    const destinationY = target.top + target.height/2;
+    const start = Math.max(60,homeY+y-height*.54,Math.min(115,(homeY+y)*.22));
+    const finish = Math.min(document.documentElement.scrollHeight-height-1,destinationY+y-height*.45);
+    if (paused || y<=start || finish<=start || !unit) {
+      look.flight = null;
+      sprite.hidden = false;
+      if (traveler.disabled) stopFlight();
+      return;
+    }
+
+    const depart = Math.min(Math.max(start+1,homeY+y-32),start+(finish-start)*.4);
+    const arrive = finish-Math.min(230,height*.31,(finish-start)*.4);
+    const launch = fraction(y,start,depart);
+    const progress = fraction(y,depart,arrive);
+    const dock = fraction(y,arrive,finish);
+    const margin = width-projects.getBoundingClientRect().right;
+    const size = Math.max(32,Math.min(64,margin-4));
+    const sideX = width-Math.max(size/2+2,Math.min(74,margin/2));
+    const sideY = height*mix(.2,.61,progress);
+
+    // Lift above the laptop, follow the margin, then turn in toward the clock.
+    let x = mix(homeX,sideX,smooth(launch));
+    let cy = mix(homeY,sideY,smooth(fraction(launch,.44,1)))
+      - Math.sin(launch*Math.PI)*Math.min(36,unit*20);
+    let w = mix(112*unit,size,smooth(fraction(launch,0,.64)));
+    const turn = smooth(fraction(dock,.4,1));
+    x = mix(x,target.left+target.width/2,turn);
+    cy = mix(cy,destinationY,smooth(fraction(dock,0,.64)));
+    w = mix(w,target.width,turn);
+
+    const fade = smooth(fraction(launch,.32,.43));
+    look.flight = {x:(x-desk.left)/unit,y:(cy-desk.top)/unit,scale:w/(112*unit),
+      opacity:1-fade,typing:1-smooth(fraction(launch,0,.11))};
+    sprite.hidden = launch>.06;
+    const flying = fade>0 && dock<1;
+    if (!flying) {
+      if (traveler.classList.contains('flying') && dock===1) celebrate();
+      return stopFlight();
+    }
+    traveler.disabled = true;
+    traveler.classList.remove('celebrating');
+    traveler.classList.add('flying');
+    traveler.style.transform = `translate3d(${x-w/2}px,${cy-w*7/16}px,0) scale(${w/64})`;
+    traveler.style.opacity = fade;
+    if (delta && launch>.44 && dock<.75) {
+      traveler.classList.toggle('rising',delta<0);
+      traveler.classList.toggle('falling',delta>0);
+      clearTimeout(dustTimer);
+      dustTimer = setTimeout(() => traveler.classList.remove('rising','falling'),320);
+    }
+  }
+  function stopFlight() {
+    traveler.disabled = false;
+    traveler.classList.remove('flying','rising','falling');
+    traveler.style.removeProperty('transform');
+    traveler.style.removeProperty('opacity');
+  }
+  function queuePosition() {
+    if (scrollFrame || paused || document.hidden) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      positionByte();
+      if (inView) paint();
+    });
+  }
+  window.addEventListener('scroll',queuePosition,{passive:true});
+  window.addEventListener('resize',queuePosition);
+  if ('ResizeObserver' in window) new ResizeObserver(queuePosition).observe(document.body);
+
   function paint() {
     look.still = paused;
     look.hop = Math.min(1,(elapsed-greetedAt)/.66);
@@ -156,6 +252,7 @@
     motionButton.setAttribute('aria-label',motionButton.title);
     rainButton.setAttribute('aria-pressed',String(wet));
     rainButton.title = wet ? 'Turn off rain' : 'Turn on rain';
+    positionByte();
     paint();
     if(inView && !paused && !document.hidden && !dialog.open) {
       last=performance.now();
