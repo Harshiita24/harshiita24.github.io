@@ -1,243 +1,185 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191534">
-  <meta name="description" content="Harshita Dhakad, computer science student in Bengaluru and consultant at WorldQuant. Explore my games, web apps and open-source contributions.">
-  <title>Harshita Dhakad · Developer portfolio</title>
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Harshita Dhakad, computer science student and WorldQuant consultant in Bengaluru. Explore my quantitative research, software projects and open-source contributions.">
+  <title>Harshita Dhakad — Portfolio</title>
   <link rel="canonical" href="https://harshiita24.github.io/">
-  <meta property="og:title" content="Harshita Dhakad · Developer portfolio">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://harshiita24.github.io/">
-  <meta property="og:image" content="https://harshiita24.github.io/assets/byte-cover.png">
-  <meta property="og:description" content="I study computer science in Bengaluru and work as a consultant at WorldQuant. Explore my games, web apps and open-source work.">
-  <link rel="icon" href="assets/byte.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/desk.png" as="image">
-  <link rel="stylesheet" href="style.css?v=byte-flight">
-  <link rel="stylesheet" href="desk.css?v=byte-flight">
-  <script src="app.js" defer></script>
-  <script src="scene.js?v=byte-flight" defer></script>
-  <script src="desk.js?v=byte-flight" defer></script>
+  <style>
+    body {
+      margin: 0;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      animation: fade 1s ease;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    a { color: #58d6a4; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    a:hover { color: #8debc6; }
+    a:focus-visible { outline: 2px solid #8debc6; outline-offset: 4px; }
+    header, section, footer { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+    header { padding-top: 70px; }
+    h1 { font-size: 2.6rem; margin: 0 0 6px; }
+    h2 { border-bottom: 1px solid #30363d; padding-bottom: 8px; margin-top: 0; }
+    .sub { color: #8b949e; font-size: 1.1rem; }
+    .resume {
+      display: inline-block;
+      background: #58d6a4;
+      color: #0d1117;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .resume:hover { background: #8debc6; color: #0d1117; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    .box { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 18px 22px; }
+    .box + .box { margin-top: 18px; }
+    .good { color: #58d6a4; font-weight: 600; }
+    .tech { color: #99a4b0; font-size: .9rem; }
+    footer { color: #8b949e; font-size: .85rem; text-align: center; }
+    @media (max-width: 520px) {
+      header { padding-top: 42px; }
+      section, footer { padding-block: 28px; }
+      h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+      nav { justify-content: space-between; gap: 8px 6px; font-size: clamp(.85rem, 3.9vw, 1rem); }
+      nav a { padding-block: 5px; }
+      header p { text-wrap: pretty; }
+      #contact li { margin: 6px 0; }
+      .box { padding: 12px 16px; }
+      ul { padding-left: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+    }
+  </style>
 </head>
 <body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.11.79-.25.79-.56v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.12-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.42.36.78 1.06.78 2.13v3.19c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>
-    </symbol>
-    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h7l2.5 3H21v11H3ZM3 11h18"/></symbol>
-    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a7 6 0 0 1 7-6h2a7 6 0 0 1 7 6v2Z"/></symbol>
-    <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="12" r="2.6"/><path d="M6 8v8M7 7q2 5 8 5"/></symbol>
-    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
-    <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm2 7.4V19h3V9.4Zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5ZM10 9.4V19h3v-4.75c0-2.6 3.2-2.8 3.2 0V19h3v-5.9c0-4.45-4.65-4.9-6.2-2.7v-1Z"/></symbol>
-  </svg>
-  <a class="skip" href="#projects">Skip to projects</a>
-  <header class="wrap header">
-    <a class="brand" href="#top"><img alt="" src="assets/byte.svg" width="36" height="32">harshiita24</a>
-    <nav id="nav" aria-label="Main navigation">
+  <header>
+    <h1>Harshita Dhakad</h1>
+    <p class="sub">Computer science student · WorldQuant consultant · Open-source contributor</p>
+    <p>I write code to test ideas about financial markets. I also make games and build tools to track my study time and find screenshots by keyword.</p>
+    <p><a class="resume" href="resume.pdf" target="_blank" rel="noopener">View Resume (PDF)</a></p>
+    <nav aria-label="Main navigation">
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#competitions">Competitions</a>
       <a href="#projects">Projects</a>
-      <a href="#open-source">Open source</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="button profile" aria-label="GitHub" href="https://github.com/Harshiita24"><svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
-    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="name">
-      <div class="wrap intro">
-        <p class="hello"><svg viewBox="0 0 20 20" aria-hidden="true" class="pixel">
-          <path fill="#e38961" d="M1 7h2V5h2V3h2v2h1V2h2v2h2v2h2v2h1v1h1V6h2v2h1v6h-2v3h-2v2H8v-2H6v-2H4v-2H3v-2H1Z"/>
-          <path fill="#ffd079" d="M1 6h2v2h2v2h1V8H5V6H3V4h2v1h2v2h2v1h1V6H8V4H6V2h2v1h2v2h2v1h1V5h-1V3h-2V1h2v1h2v2h1v2h1v5h1V7h1V5h2v6h-1v2h-2v2h-2v2H8v-1H6v-2H5v-2H3v-2H1Z"/>
-          <path fill="#ffe3ac" d="M7 10h2v2h2v2H9v-1H7Z"/>
-        </svg>Hi, I’m</p>
-        <h1 id="name">Harshita <span>Dhakad<span class="cursor" aria-hidden="true"></span></span></h1>
-        <p class="summary">I’m a computer science student in Bengaluru and a consultant at WorldQuant. I build games, web apps and open-source tools.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects"><svg aria-hidden="true"><use href="#folder"/></svg>View my work</a>
-          <a class="button" href="#about"><svg aria-hidden="true"><use href="#person"/></svg>About me</a>
-        </div>
-      </div>
-      <div class="scene">
-        <div class="workspace">
-          <canvas id="atmosphere" width="320" height="220" aria-hidden="true"></canvas>
-          <button hidden class="spot companion" aria-label="Say hi to Byte">
-            <span>Say hi!</span><span class="greeting" aria-hidden="true">Hi there!</span>
-          </button>
-          <button hidden class="spot laptop" aria-label="Open portfolio terminal on the laptop" aria-haspopup="dialog" aria-controls="terminal"><span>Open terminal</span></button>
-          <button hidden class="spot cat" aria-label="Pet the cat">
-            <span>Pet the cat</span>
-            <svg aria-hidden="true" viewBox="0 0 13 12"><path fill="#ffe8fa" d="M2 1h3v1h3V1h3v1h2v5h-2v2H9v2H7v1H6v-1H4V9H2V7H0V2h2Z"/><path fill="#fc75b8" d="M2 2h3v1h3V2h3v1h1v3h-2v2H8v2H7v1H6v-1H5V8H3V6H1V3h1Z"/><path fill="white" d="M2 3h2v1H3v1H2Z"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="desk-controls" role="group" aria-label="Interactive desk" hidden>
-        <button id="open-terminal" aria-haspopup="dialog" aria-controls="terminal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>Terminal
-        </button>
-        <button id="rain" aria-pressed="false" title="Toggle rain">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14a4.5 4.5 0 0 1 0-9 6.3 6.3 0 0 1 11.6 2A3.6 3.6 0 1 1 19 14M9 12l-2 5m7-5-3.5 9m7-5-1.4 3.5"/></svg>Rain
-        </button>
-        <button id="motion" aria-label="Pause motion" title="Pause motion">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3.5"/><path class="play" d="M6 4v16l13-8Z" fill="currentColor"/></svg>
-        </button>
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="box">
+        <p>I’m a first-year student in Bengaluru, pursuing a B.Tech in Computer Science and Engineering with a focus on AI at S-VYASA University and Newton School of Technology. I’m in the 2026–2030 batch.</p>
+        <p>I like figuring out why software behaves the way it does. In my game Blobby, a jump looked wrong because the chest sprite had empty space around it. I adjusted the collision box so the character lands on the edge players can see.</p>
       </div>
     </section>
 
-    <section class="wrap section about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title"><img class="buddy" alt="" width="56" height="56" src="assets/byte-study.svg">About me</h2>
-      <div class="bio-grid">
-        <div>
-          <p class="bio">I’m studying Computer Science and Engineering at <strong>Newton School of Technology</strong> in Bengaluru, with a focus on AI and machine learning.</p>
-          <p class="bio">I like figuring out how things work, from how a computer stores the number 42 to what makes a jump feel right in a game. In Blobby, that meant making the slime land on the visible edge of a chest, even when the image had empty space around it.</p>
-        </div>
-        <dl class="toolkit">
-          <div><dt>Experience</dt><dd>Consultant at <strong>WorldQuant</strong></dd></div>
-          <div><dt>Interests</dt><dd>Game development, computer systems, AI &amp; ML</dd></div>
-          <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, GDScript</dd></div>
-          <div><dt>Web</dt><dd>HTML, CSS, React</dd></div>
-          <div><dt>Tools</dt><dd>Godot, Git, GitHub</dd></div>
-        </dl>
+    <section id="skills">
+      <h2>Skills &amp; Interests</h2>
+      <div class="box">
+        <h3>Skills</h3>
+        <ul>
+          <li><strong>Programming</strong> · Python, JavaScript, TypeScript and GDScript</li>
+          <li><strong>Web and games</strong> · HTML, CSS, React and Godot 4</li>
+          <li><strong>Quantitative research</strong> · Fast Expression, cross-sectional ranking and factor neutralization</li>
+          <li><strong>Developer tools</strong> · Git, GitHub, command-line tools and automated tests</li>
+        </ul>
+        <h3>Interests</h3>
+        <ul>
+          <li>Quantitative finance and equity research</li>
+          <li>Artificial intelligence and machine learning</li>
+          <li>Game physics and computer systems</li>
+          <li>Open-source software</li>
+        </ul>
       </div>
     </section>
 
-    <section class="wrap section projects" id="projects" aria-labelledby="project-title">
-      <h2 id="project-title"><img class="buddy" alt="" width="56" height="56" src="assets/byte-game.svg">Selected projects</h2>
-      <div class="project-grid">
-        <article id="blobby">
-          <div class="dungeon" aria-hidden="true">
-            <div class="hearts"></div>
-            <img class="banner" src="assets/blobby/wall_banner_red.png" alt="">
-            <img class="potion" src="assets/blobby/flask_big_blue.png" alt="">
-            <img class="skull" src="assets/blobby/skull.png" alt="">
-            <div class="title-art">BLOBBY</div>
-            <img class="slime" src="assets/blobby/tiny_slug_anim_f0.png" alt="">
-            <img class="chest" src="assets/blobby/chest_empty_open_anim_f0.png" alt="">
-            <div class="lava"></div>
-          </div>
-          <div class="details">
-            <p class="meta">Godot 4 · GDScript</p>
-            <h3>Blobby</h3>
-            <p>I built this platformer for Hack Club’s Bounce Back theme. Use the left and right keys to steer a slime above rising lava. A skull doubles your jump height but reverses the controls for two seconds.</p>
-            <div class="links">
-              <a href="https://harshiita24.github.io/blobby-bounce/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Play game</a>
-              <a href="https://github.com/Harshiita24/blobby-bounce"><svg aria-hidden="true"><use href="#github"/></svg>Repository</a>
-            </div>
-          </div>
-        </article>
-        <article id="detective">
-          <div class="demo">
-            <div class="terminal">
-              <div class="bar"><img src="assets/byte.svg" width="23" height="20" alt="">number_converter.py</div>
-              <div class="terminal-body">
-                <div class="number"><label for="decimal">Decimal</label><input type="text" inputmode="numeric" maxlength="6" id="decimal" value="42" aria-describedby="hint" autocomplete="off" spellcheck="false"></div>
-                <output for="decimal" id="result"><span>Binary</span><b>0b101010</b><span>Hex</span><b>0x2a</b></output>
-                <small id="hint" aria-live="polite">Edit the number to try it.</small>
-              </div>
-            </div>
-          </div>
-          <div class="details">
-            <p class="meta">Python · Git · Command line</p>
-            <h3>The Digital Detective</h3>
-            <p>I explored computer systems in nine hands-on exercises, from terminal commands to networking. For one, I wrote a Python number converter. Try the web version above.</p>
-            <div class="links">
-              <a href="https://github.com/Harshiita24/digital-detective-8020/blob/main/mission-05-numbers-data/number_converter.py"><svg aria-hidden="true"><use href="#code"/></svg>Python code</a>
-              <a href="https://github.com/Harshiita24/digital-detective-8020"><svg aria-hidden="true"><use href="#github"/></svg>Repository</a>
-            </div>
-          </div>
-        </article>
-        <article class="daywell" id="daywell">
-          <div class="week">
-            <div class="study">
-              <div class="study-top"><strong><span aria-hidden="true">✳</span> daywell</strong><span>Sample week</span></div>
-              <div role="group" aria-label="Study time by day" class="days">
-                <button data-minutes="45" data-subject="Mathematics" aria-label="Monday" aria-pressed="false"><span style="--height:37.5%"></span>Mo</button>
-                <button data-minutes="60" data-subject="Physics" aria-label="Tuesday" aria-pressed="false"><span style="--height:50%"></span>Tu</button>
-                <button data-minutes="90" data-subject="Computer science" aria-label="Wednesday" aria-pressed="true"><span style="--height:75%"></span>We</button>
-                <button data-minutes="55" data-subject="Mathematics" aria-label="Thursday" aria-pressed="false"><span style="--height:45.83%"></span>Th</button>
-                <button data-minutes="120" data-subject="Computer science" aria-label="Friday" aria-pressed="false"><span style="--height:100%"></span>Fr</button>
-                <button data-minutes="35" data-subject="Physics" aria-label="Saturday" aria-pressed="false"><span style="--height:29.17%"></span>Sa</button>
-                <button data-minutes="70" data-subject="Mathematics" aria-label="Sunday" aria-pressed="false"><span style="--height:58.33%"></span>Su</button>
-              </div>
-              <output id="session">Computer science · 90 min</output>
-            </div>
-          </div>
-          <div class="details">
-            <p class="meta">JavaScript · CSS · Browser extension</p>
-            <h3>Daywell</h3>
-            <p>I built Daywell to keep my class schedule, study sessions and spending in one place. Its browser extension counts time on study sites I choose and pauses when I start a focus timer, so the same session only counts once.</p>
-            <p class="try">Select a day in the sample week to see the subject and study time.</p>
-          </div>
-        </article>
+    <section id="competitions">
+      <h2>Competitions</h2>
+      <div class="box">
+        <h3>Robo Soccer at Yugaantar</h3>
+        <p>My team, GOAL Diggers, took <span class="good">second place</span> in Robo Soccer in December 2026.</p>
+        <h3>Hackathons and game jams</h3>
+        <ul>
+          <li><strong>NASA Space Apps Challenge 2026</strong> · I took part in the 48-hour Bengaluru hackathon at JAIN University.</li>
+          <li><strong>StarForge</strong> · I joined the 24-hour national hackathon at BMSITM in Bengaluru.</li>
+          <li><strong>Hack Club Haven Bengaluru</strong> · I built and published <a href="#blobby">Blobby</a> at the November 2026 game jam.</li>
+        </ul>
       </div>
     </section>
 
-    <section class="wrap section oss" id="open-source" aria-labelledby="oss-title">
-      <h2 id="oss-title"><img class="buddy" alt="" width="56" height="56" src="assets/byte-code.svg">Open source</h2>
-      <div class="contributions">
-        <a class="pr" href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/483">
-          <span class="meta">Open Source Starter Lab · #483</span>
-          <h3>Count issue labels from the command line</h3>
-          <p>I added a TypeScript command that ranks labels by frequency, then wrote tests for the counts and output formatting.</p>
-          <span class="state"><svg aria-hidden="true"><use href="#merge"/></svg>Merged</span>
-        </a>
-        <a class="pr" href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/475">
-          <span class="meta">Open Source Starter Lab · #475</span>
-          <h3>Fix misleading command help</h3>
-          <p>The help text suggested inputs the tool rejected. I updated the examples and added a test to catch the same mistake in future changes.</p>
-          <span class="state"><svg aria-hidden="true"><use href="#merge"/></svg>Merged</span>
-        </a>
-      </div>
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="box">
+        <h3>Equity Alpha Research · WorldQuant BRAIN</h3>
+        <p>As a consultant at WorldQuant, I test whether patterns in market data can help predict how stocks perform relative to one another.</p>
+        <ul>
+          <li>I write down the reasoning behind each idea and the data I need to test it.</li>
+          <li>I run simulations on US and Asian equities, controlling for industry effects and smoothing the signals to reduce unnecessary trading.</li>
+          <li>I compare the results using Sharpe ratio, fitness, turnover and correlation with existing signals.</li>
+        </ul>
+      </article>
+
+      <article class="box" id="thinksync">
+        <h3>ThinkSync</h3>
+        <p>I designed a dark-mode tool for organizing screenshots. It pairs a short summary with searchable keywords so I can find an image by what it contains, even if I’ve forgotten its filename.</p>
+      </article>
+
+      <article class="box" id="blobby">
+        <h3><a href="https://harshiita24.github.io/blobby-bounce/" target="_blank" rel="noopener">Blobby</a></h3>
+        <p>I built a platform game where you guide a bouncing slime away from rising lava. Picking up a skull doubles your jump height and reverses your controls for two seconds.</p>
+        <p><a href="https://harshiita24.github.io/blobby-bounce/" target="_blank" rel="noopener">Play the game</a> · <a href="https://github.com/Harshiita24/blobby-bounce" target="_blank" rel="noopener">Source code</a></p>
+        <p class="tech">Godot 4 · GDScript</p>
+      </article>
+
+      <article class="box" id="daywell">
+        <h3>Daywell</h3>
+        <p>I built a college planner that keeps my timetable, study sessions and spending in one place. A browser extension tracks time on study sites and pauses when the focus timer starts, so the same session only counts once.</p>
+        <p class="tech">JavaScript · CSS · Browser extension</p>
+      </article>
+
+      <article class="box" id="detective">
+        <h3><a href="https://github.com/Harshiita24/digital-detective-8020" target="_blank" rel="noopener">The Digital Detective</a></h3>
+        <p>I worked through nine exercises on how computers store data and run commands. One exercise became a <a href="https://github.com/Harshiita24/digital-detective-8020/blob/main/mission-05-numbers-data/number_converter.py" target="_blank" rel="noopener">Python number converter</a> that shows the binary and hexadecimal forms of a decimal number.</p>
+        <p class="tech">Python · Git · Command line</p>
+      </article>
+
+      <article class="box" id="open-source">
+        <h3>Open Source Starter Lab</h3>
+        <p>I contributed <span class="good">four merged pull requests</span> to this project. I started with a test for how the tool displays a streak and went on to build a new command.</p>
+        <ul>
+          <li><a href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/473">#473</a> · Tested how the tool displays a streak lasting several days.</li>
+          <li><a href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/475">#475</a> · Corrected command examples that suggested inputs the tool rejected.</li>
+          <li><a href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/480">#480</a> · Documented how to spot and add missing test assertions.</li>
+          <li><a href="https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/pull/483">#483</a> · Built the <code>label-stats</code> command to rank issue labels by frequency.</li>
+        </ul>
+        <p>I was also accepted as a contributor to Winter of Code Social 2026.</p>
+      </article>
     </section>
-    <section id="contact" class="section contact">
-      <div class="wrap together">
-        <div>
-          <h2>Contact<span>.</span></h2>
-          <p class="bio">You can message me on LinkedIn or follow my work on GitHub.</p>
-          <div class="actions">
-            <a class="button primary" href="https://www.linkedin.com/in/harshita-dhakad-b978a5422/"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
-            <a class="button" href="https://github.com/Harshiita24"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
-          </div>
-        </div>
-        <div class="clock">
-          <span class="landing">
-            <button class="traveler" type="button" aria-label="Give Byte a heart" disabled>
-              <img src="assets/byte.svg" alt="" width="92" height="80">
-              <svg class="gift" viewBox="0 0 40 14" shape-rendering="crispEdges" aria-hidden="true">
-                <path fill="#ff98c9" d="M15 1h4v2h2V1h4v2h1v4h-2v2h-2v2h-1v1h-2v-1h-1V9h-2V7h-2V3h1Z"/>
-                <path fill="#fff3fc" d="M16 3h2v1h-1v1h-1Z"/>
-                <path fill="#ffe6b2" d="M4 5h1v3h2v1H5v3H4V9H2V8h2ZM35 1h1v2h2v1h-2v2h-1V4h-2V3h2Z"/>
-                <path fill="#c39aff" d="M9 2h2v2H9Zm22 8h2v2h-2Z"/>
-              </svg>
-            </button>
-          </span>
-          <span>Bengaluru, India</span>
-          <time id="time">IST</time>
-        </div>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <div class="box">
+        <p>You can message me on LinkedIn or follow my work on GitHub.</p>
+        <ul>
+          <li><a href="https://github.com/Harshiita24" target="_blank" rel="noopener">GitHub · Harshiita24</a></li>
+          <li><a href="https://www.linkedin.com/in/harshita-dhakad-b978a5422/" target="_blank" rel="noopener">LinkedIn · Harshita Dhakad</a></li>
+          <li><a href="resume.pdf" download="Harshita_Dhakad_Resume.pdf">Download Resume (PDF)</a></li>
+          <li><a href="resume.html">View Resume (HTML)</a></li>
+        </ul>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© Harshita Dhakad</span><a href="#top"><img src="assets/byte.svg" alt="" width="20" height="18">Back to top</a></footer>
-  <dialog id="terminal" aria-labelledby="terminal-title">
-    <div class="term-head">
-      <img src="assets/byte.svg" alt="" width="27" height="24">
-      <h2 id="terminal-title">Harshita’s terminal</h2>
-      <button id="close-terminal" aria-label="Close terminal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
-    </div>
-    <div id="history" role="log" aria-label="Portfolio answers" aria-live="polite" tabindex="0">
-      <p class="shell-path">harshiita24@portfolio ~</p>
-      <p>Hi! Pick a command below or type <b>help</b> to see what you can explore.</p>
-    </div>
-    <div class="commands" role="group" aria-label="Portfolio commands">
-      <button>about</button><button>experience</button><button>skills</button><button>projects</button><button>contact</button>
-    </div>
-    <form id="prompt">
-      <label for="command"><span aria-hidden="true">$</span><span class="visually-hidden">Portfolio command</span></label>
-      <input id="command" placeholder="Type a command" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
-      <button type="submit">Run</button>
-    </form>
-  </dialog>
+  <footer>© 2026 Harshita Dhakad</footer>
 </body>
 </html>
